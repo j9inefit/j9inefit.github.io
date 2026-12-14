@@ -18,24 +18,57 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  var video = document.querySelector('.hero-bg-video');
-  var videoBtn = document.querySelector('.video-toggle');
-  if (video && videoBtn) {
-    var setPaused = function (paused) {
-      if (paused) { video.pause(); } else { video.play(); }
-      videoBtn.textContent = paused ? 'Play background video' : 'Pause background video';
-      videoBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-    };
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setPaused(true);
-    }
-    videoBtn.addEventListener('click', function () {
-      setPaused(!video.paused);
-    });
-  }
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  initHeroVideo(reduceMotion);
+  initCardClips(reduceMotion);
 
   var year = document.getElementById('year');
   if (year) {
     year.textContent = new Date().getFullYear();
   }
 });
+
+// Homepage hero: tall clip on phones, pause button, no motion for reduced-motion users.
+function initHeroVideo(reduceMotion) {
+  var video = document.querySelector('.hero-video, .hero-bg-video');
+  var btn = document.querySelector('.video-toggle');
+  if (!video) return;
+  if (window.matchMedia('(max-width: 700px)').matches && video.dataset.tallSrc) {
+    video.poster = video.dataset.tallPoster;
+    video.src = video.dataset.tallSrc;
+  }
+  var setPaused = function (paused) {
+    if (paused) {
+      video.pause();
+    } else {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { setPaused(true); });
+    }
+    if (btn) {
+      btn.textContent = paused ? 'Play background video' : 'Pause background video';
+      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    }
+  };
+  setPaused(reduceMotion);
+  if (btn) {
+    btn.addEventListener('click', function () { setPaused(!video.paused); });
+  }
+}
+
+// Class card clips load and play only while on screen; posters stay for reduced motion or no JS.
+function initCardClips(reduceMotion) {
+  var clips = document.querySelectorAll('.class-card video');
+  if (!clips.length || reduceMotion || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        v.pause();
+      }
+    });
+  }, { rootMargin: '200px' });
+  clips.forEach(function (v) { io.observe(v); });
+}
