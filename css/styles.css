@@ -777,3 +777,8 @@ section { padding: 96px 0; }
 .site-footer .newsletter-bar h4 { font-family: var(--font-display); text-transform: none; letter-spacing: 0; color: var(--white); font-size: 1.6rem; }
 .member-note, .first-time-note { text-align: center; margin: 32px auto 0; max-width: 60ch; font-size: 1.05rem; }
 section[id] { scroll-margin-top: 84px; }
+.about-review { max-width: 640px; margin: 0 auto; text-align: center; }
+.about-review .stars { color: var(--gold-text); letter-spacing: 4px; }
+.about-review blockquote { font-family: var(--font-display); color: var(--plum); font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.3; margin: 12px 0; }
+.about-review figcaption { font-weight: 600; }
+.about-photo { border-radius: var(--radius); }
