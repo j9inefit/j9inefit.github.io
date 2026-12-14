@@ -21,11 +21,12 @@
 <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="site-header">
   <nav class="nav">
     <a href="../index.html" class="logo"><img src="../assets/logo.png" alt="J9INE Fitness"></a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="primary-nav">
       <li><a href="../index.html">Home</a></li>
       <li><a href="../about.html">About</a></li>
       <li><a href="../classes.html">Classes</a></li>
@@ -35,10 +36,12 @@
     </ul>
     <div class="nav-cta">
       <a href="../classes.html#book" class="btn btn-outline-plum">Book a Class</a>
-      <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
     </div>
   </nav>
 </header>
+
+<main id="main">
 
 <section class="article-hero">
   <div class="container">
@@ -66,8 +69,12 @@
   <h2>A simple way to start</h2>
   <p>Don't overhaul your whole diet overnight. Pick one meal today and add a protein source to it. Then do the same tomorrow. Small, repeatable changes beat a perfect plan you abandon in a week.</p>
 
+  <p class="health-disclaimer">This article is general wellness education, not medical advice. Talk with your doctor before starting a new exercise or nutrition plan, especially if you have a health condition.</p>
+
   <p><a href="../wellness.html" class="back-link">&larr; Back to Wellness Hub</a></p>
 </article>
+
+</main>
 
 <footer class="site-footer">
   <div class="container">
@@ -77,9 +84,11 @@
         <p>No spam — just class updates and wellness tips, straight to your inbox.</p>
       </div>
       <form class="newsletter-form" action="https://formspree.io/f/xpqgboqa" method="POST">
-        <input type="email" name="email" placeholder="you@email.com" required>
+        <label for="nl-email" class="visually-hidden">Email address</label>
+        <input type="email" id="nl-email" name="email" placeholder="you@email.com" autocomplete="email" required>
         <input type="hidden" name="form_type" value="newsletter">
         <button type="submit" class="btn btn-gold">Subscribe</button>
+        <p class="form-note">By subscribing you agree to our <a href="../policies.html#privacy">Privacy Policy</a>. Unsubscribe anytime.</p>
       </form>
     </div>
 
@@ -88,7 +97,7 @@
         <div class="footer-logo">J9<span>INE</span></div>
         <p>Dance fitness, strength training, and wellness for every body — led by Janean Benton in Charlotte, NC.</p>
         <div class="social-row">
-          <a href="https://www.instagram.com/J9INEFit" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://www.instagram.com/J9INEFit" target="_blank" rel="noopener" aria-label="J9INE on Instagram (opens in a new tab)">IG</a>
         </div>
       </div>
       <div>
@@ -109,6 +118,16 @@
           <li>Charlotte, NC 28269</li>
           <li>Mon · Wed · Sat</li>
           <li><a href="tel:+19802240537">(980) 224-0537</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Policies</h4>
+        <ul class="footer-links">
+          <li><a href="../policies.html#privacy">Privacy Policy</a></li>
+          <li><a href="../policies.html#terms">Terms of Service</a></li>
+          <li><a href="../policies.html#cancellation">Cancellation &amp; Refunds</a></li>
+          <li><a href="../policies.html#waiver">Liability Waiver</a></li>
+          <li><a href="../policies.html#accessibility">Accessibility</a></li>
         </ul>
       </div>
     </div>
