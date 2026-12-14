@@ -775,3 +775,5 @@ section { padding: 96px 0; }
   section { padding: 64px 0; }
 }
 .site-footer .newsletter-bar h4 { font-family: var(--font-display); text-transform: none; letter-spacing: 0; color: var(--white); font-size: 1.6rem; }
+.member-note, .first-time-note { text-align: center; margin: 32px auto 0; max-width: 60ch; font-size: 1.05rem; }
+section[id] { scroll-margin-top: 84px; }
